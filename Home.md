@@ -4,7 +4,7 @@
 the client is able to handle as many `MQTTPublish` and `MQTTSubscribe` FBs as your runtime ist able to. The limitations are given by memory and cycle time.
 Be aware, the client is not thread save, use all FBs in on TASK.
 
-The client is able to handle 50 packest in each direction at once. If this is to low for you, you can change the `QoS_BUFFER_SIZE` value in `HANDLE_MQTT` for more packets.
+The client is able to handle 50 packets in each direction at once. If this is to low for you, you can change the `QoS_BUFFER_SIZE` value in `HANDLE_MQTT` for more packets.
 
 ## Borders
 
