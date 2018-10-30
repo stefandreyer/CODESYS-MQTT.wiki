@@ -23,13 +23,13 @@ This memory for receive and subscribe topics is allocated dynamically.
 use one `MQTTPublish` or `MQTTValue` FB for each state, value, text you want to transmitt. 
 You must not change the values of the topic and the payload until send is set!
 
-## connect
+## Connect
 You can specify connection options in MQTT_IN_OUT, they are predefined and can be changed.
 
         ClientID:STRING(23):='CODESYS_MQTT';
-	WillTopicBase:STRING(255) := 'MQTTWill';
-	ClientWillTopic:STRING(30) := 'DEAD';
-	ClientWillMessage:STRING(30) := 'DIED';
+        WillTopicBase:STRING(255) := 'MQTTWill';
+        ClientWillTopic:STRING(30) := 'DEAD';
+        ClientWillMessage:STRING(30) := 'DIED';
 
 These options are concatenated for the will topic.
 ----------------------------------------------------------------------------------------------
