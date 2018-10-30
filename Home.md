@@ -1,3 +1,38 @@
+# Welcome to the CODESYS-MQTT wiki!
+
+## Description
+the client is able to handle as many `MQTTPublish` and `MQTTSubscribe` FBs as your runtime ist able to. The limitations are given by memory and cycle time.
+Be aware, the client is not thread save, use all FBs in on TASK.
+
+The client is able to handle 50 packest in each direction at once. If this is to low for you, you can change the `QoS_BUFFER_SIZE` value in `HANDLE_MQTT` for more packets.
+
+## Borders
+
+The client is configured to receive payloads with max 2000 bytes. You can increase this in `COM_CONFIG.MaxPayloadSize`
+This memory is allocated dynamically.
+Sending packet have only the system borders of memory supplied by your runtime system(packets are being splited automatically). 
+
+## Topics
+Send and receive topics are being splited in every sub topiv for better performance. The standard limits for this are:
+`MaxTopicLevels:=25` and
+ `MaxTopicElementSize:=255`
+these values changed be changed in `COM_CONFIG`.
+This memory for receive and subscribe topics is allocated dynamically.
+
+## Using
+use one `MQTTPublish` or `MQTTValue` FB for each state, value, text you want to transmitt. 
+You must not change the values of the topic and the payload until send is set!
+
+## connect
+You can specify connection options in MQTT_IN_OUT, they are predefined and can be changed.
+
+        ClientID:STRING(23):='CODESYS_MQTT';
+	WillTopicBase:STRING(255) := 'MQTTWill';
+	ClientWillTopic:STRING(30) := 'DEAD';
+	ClientWillMessage:STRING(30) := 'DIED';
+
+These options are concatenated for the will topic.
+----------------------------------------------------------------------------------------------
 Welcome to the CODESYS-MQTT wiki!
 TYPE COM_CONFIG :
 STRUCT
