@@ -32,6 +32,9 @@ You can specify connection options in MQTT_IN_OUT, they are predefined and can b
         ClientWillMessage:STRING(30) := 'DIED';
 
 These options are concatenated for the will topic.
+
+
+
 ----------------------------------------------------------------------------------------------
 Welcome to the CODESYS-MQTT wiki!
 TYPE COM_CONFIG :
